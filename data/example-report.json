@@ -1,0 +1,151 @@
+{
+  "as_of_utc": "2026-12-18T12:00:00+00:00",
+  "input_rows": 14,
+  "duplicates_removed": 2,
+  "unique_leads": 12,
+  "future_leads_excluded": 1,
+  "overall": {
+    "created": 11,
+    "reached_qualified": 8,
+    "reached_demo": 6,
+    "won": 3,
+    "lost": 3,
+    "active": 5,
+    "current_stages": {
+      "new": 2,
+      "qualified": 1,
+      "demo": 2,
+      "won": 3,
+      "lost": 3
+    },
+    "created_to_qualified_pct": 72.73,
+    "qualified_to_demo_pct": 75.0,
+    "demo_to_won_pct": 50.0,
+    "created_to_won_pct": 27.27,
+    "closed_win_rate_pct": 50.0
+  },
+  "by_creation_month_utc": {
+    "2026-11": {
+      "created": 5,
+      "reached_qualified": 4,
+      "reached_demo": 3,
+      "won": 2,
+      "lost": 2,
+      "active": 1,
+      "current_stages": {
+        "new": 0,
+        "qualified": 1,
+        "demo": 0,
+        "won": 2,
+        "lost": 2
+      },
+      "created_to_qualified_pct": 80.0,
+      "qualified_to_demo_pct": 75.0,
+      "demo_to_won_pct": 66.67,
+      "created_to_won_pct": 40.0,
+      "closed_win_rate_pct": 50.0
+    },
+    "2026-12": {
+      "created": 6,
+      "reached_qualified": 4,
+      "reached_demo": 3,
+      "won": 1,
+      "lost": 1,
+      "active": 4,
+      "current_stages": {
+        "new": 2,
+        "qualified": 0,
+        "demo": 2,
+        "won": 1,
+        "lost": 1
+      },
+      "created_to_qualified_pct": 66.67,
+      "qualified_to_demo_pct": 75.0,
+      "demo_to_won_pct": 33.33,
+      "created_to_won_pct": 16.67,
+      "closed_win_rate_pct": 50.0
+    }
+  },
+  "by_source": {
+    "event": {
+      "created": 2,
+      "reached_qualified": 1,
+      "reached_demo": 0,
+      "won": 0,
+      "lost": 2,
+      "active": 0,
+      "current_stages": {
+        "new": 0,
+        "qualified": 0,
+        "demo": 0,
+        "won": 0,
+        "lost": 2
+      },
+      "created_to_qualified_pct": 50.0,
+      "qualified_to_demo_pct": 0.0,
+      "demo_to_won_pct": null,
+      "created_to_won_pct": 0.0,
+      "closed_win_rate_pct": 0.0
+    },
+    "organic": {
+      "created": 3,
+      "reached_qualified": 2,
+      "reached_demo": 2,
+      "won": 2,
+      "lost": 0,
+      "active": 1,
+      "current_stages": {
+        "new": 1,
+        "qualified": 0,
+        "demo": 0,
+        "won": 2,
+        "lost": 0
+      },
+      "created_to_qualified_pct": 66.67,
+      "qualified_to_demo_pct": 100.0,
+      "demo_to_won_pct": 100.0,
+      "created_to_won_pct": 66.67,
+      "closed_win_rate_pct": 100.0
+    },
+    "partner": {
+      "created": 3,
+      "reached_qualified": 2,
+      "reached_demo": 1,
+      "won": 0,
+      "lost": 0,
+      "active": 3,
+      "current_stages": {
+        "new": 1,
+        "qualified": 1,
+        "demo": 1,
+        "won": 0,
+        "lost": 0
+      },
+      "created_to_qualified_pct": 66.67,
+      "qualified_to_demo_pct": 50.0,
+      "demo_to_won_pct": 0.0,
+      "created_to_won_pct": 0.0,
+      "closed_win_rate_pct": null
+    },
+    "referral": {
+      "created": 3,
+      "reached_qualified": 3,
+      "reached_demo": 3,
+      "won": 1,
+      "lost": 1,
+      "active": 1,
+      "current_stages": {
+        "new": 0,
+        "qualified": 0,
+        "demo": 1,
+        "won": 1,
+        "lost": 1
+      },
+      "created_to_qualified_pct": 100.0,
+      "qualified_to_demo_pct": 100.0,
+      "demo_to_won_pct": 33.33,
+      "created_to_won_pct": 33.33,
+      "closed_win_rate_pct": 50.0
+    }
+  }
+}
