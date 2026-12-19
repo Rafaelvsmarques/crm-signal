@@ -90,6 +90,7 @@ def read_leads(path: Path) -> Import:
                 if any(left > right for left, right in zip(present, present[1:])):
                     raise ValidationError("milestones must be chronological")
                 lead = Lead(lead_id, source, created, qualified, demo, won, lost)
+                # Duplicatas idênticas não alteram o funil; divergências exigem correção da origem.
                 if lead_id in unique:
                     if unique[lead_id] != lead:
                         raise ValidationError("conflicting duplicate lead ID")
