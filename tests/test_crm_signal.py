@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -100,6 +101,11 @@ class InputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "time zone"):
             to_utc("2026-12-18T12:00:00")
 
+    def test_invalid_offset_rejected(self):
+        for bad in ("2026-12-18T12:00:00+00:60", "2026-12-18T12:00:00-02:99"):
+            with self.subTest(bad=bad), self.assertRaises(ValidationError):
+                to_utc(bad)
+
     def test_out_of_order_rejected(self):
         p = self.create(HEADER + "L-1,event,2026-11-02T00:00:00Z,2026-11-01T00:00:00Z,,,\n")
         with self.assertRaisesRegex(ValidationError, "chronological"):
@@ -132,6 +138,24 @@ class InputTests(unittest.TestCase):
                                  "--export-json", str(p)], capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(p.read_text(), original)
+
+    def test_cli_blocks_hardlink_to_input_and_between_outputs(self):
+        p = self.create(HEADER)
+        initial = p.read_bytes()
+        alias = p.with_name("alias.json")
+        try:
+            os.link(p, alias)
+        except OSError as exc:
+            self.skipTest(f"Filesystem does not support hardlinks: {exc}")
+        cmd = [sys.executable, str(ROOT/"crm_signal.py"), "--input", str(p)]
+        proc = subprocess.run(cmd + ["--export-json", str(alias)], capture_output=True, text=True)
+        self.assertEqual((proc.returncode, p.read_bytes()), (2, initial))
+        out = p.with_name("report.json")
+        out.write_text("prior report")
+        duplicate = out.with_name("cohorts.csv")
+        os.link(out, duplicate)
+        proc = subprocess.run(cmd + ["--export-json", str(out), "--export-cohorts", str(duplicate)], capture_output=True, text=True)
+        self.assertEqual((proc.returncode, out.read_text()), (2, "prior report"))
 
 
 if __name__ == "__main__":

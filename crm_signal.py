@@ -27,6 +27,10 @@ def to_utc(value: str) -> datetime:
         raise ValidationError("invalid ISO-8601 timestamp") from exc
     if result.tzinfo is None or result.utcoffset() is None:
         raise ValidationError("timestamp must specify time zone")
+    # Não aceite um fuso inválido só porque o parser o normalizou para outro horário.
+    offset = re.search(r"[+-]([0-9]{2})(?::?([0-9]{2}))?(?::?([0-9]{2})(?:[.,][0-9]+)?)?$", value.strip())
+    if offset and any(int(part) >= limit for part, limit in zip(offset.groups(), (24, 60, 60)) if part is not None):
+        raise ValidationError("invalid time zone offset")
     return result.astimezone(timezone.utc)
 
 
@@ -189,8 +193,11 @@ def main():
     args = parser.parse_args()
     try:
         paths = [p.resolve() for p in (args.input, args.export_json, args.export_cohorts) if p is not None]
-        if len(set(paths)) != len(paths):
-            raise ValidationError("input and output paths must be distinct")
+        # Nomes diferentes também podem apontar para o mesmo arquivo por um link físico.
+        for index, path in enumerate(paths):
+            for other in paths[index + 1:]:
+                if path == other or (path.exists() and other.exists() and path.samefile(other)):
+                    raise ValidationError("input and output paths must be distinct")
         data = create_report(read_leads(args.input), to_utc(args.as_of) if args.as_of else datetime.now(timezone.utc))
         payload = json.dumps(data, indent=2, ensure_ascii=False)
         if args.export_json:
